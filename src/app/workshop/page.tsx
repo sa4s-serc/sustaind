@@ -5,14 +5,11 @@ const posterSrc = `${basePath}/data/images/workshop-poster.png`;
 const logosSrc = `${basePath}/data/images/workshop-logos.png`;
 const contactEmail ='serc.admin@iiit.ac.in';
 
-const registerUrl =
-    'https://docs.google.com/forms/d/e/1FAIpQLSfN3eCaJjMG2VpqrBILbyEfsndeVf_YNGPIeaxR3cgcLytHzw/viewform';
-
 const facts = [
     { label: 'Date', value: 'Friday, 4 December 2026' },
     { label: 'Time', value: '9:00 AM to 4:30 PM' },
     { label: 'Venue', value: 'Software Engineering Research Center, IIIT Hyderabad' },
-    { label: 'Register by', value: 'Monday, 30 November 2026' },
+    { label: 'Registration', value: 'Closed on Saturday, 28 November 2026' },
 ];
 
 const learn = [
@@ -70,15 +67,12 @@ const details = [
     { title: 'Accommodation', body: 'Accommodation support is not available because of logistical constraints.' },
 ];
 
-const CtaButton = ({ className = '' }: { className?: string }) => (
-    <a
-        href={registerUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`inline-flex items-center justify-center rounded-lg bg-orange-500 px-6 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-orange-600 ${className}`}
+const ClosedBadge = ({ className = '' }: { className?: string }) => (
+    <span
+        className={`inline-flex items-center justify-center rounded-lg bg-gray-200 px-6 py-3 text-base font-semibold text-gray-700 ${className}`}
     >
-        Register your interest
-    </a>
+        Registrations closed
+    </span>
 );
 
 export default function WorkshopPage() {
@@ -147,8 +141,8 @@ export default function WorkshopPage() {
                         Center (SERC), IIIT Hyderabad.
                     </p>
                     <div className="mt-8 flex flex-wrap items-center gap-4 lg:hidden">
-                        <CtaButton />
-                        <span className="text-sm text-gray-700">Free. 30 seats. Register by 30 November.</span>
+                        <ClosedBadge />
+                        <span className="text-sm text-gray-700">Registrations closed on 28 November. Selected participants will be notified by email.</span>
                     </div>
                 </div>
             </section>
@@ -257,9 +251,10 @@ export default function WorkshopPage() {
                         </section>
 
                         <section className="rounded-xl bg-green-50 p-6 sm:p-8 text-center">
-                            <h2 className="text-2xl font-bold text-gray-900">Interested?</h2>
-                            <p className="mt-2 text-gray-700">Registration closes on Monday, 30 November 2026.</p>
-                            <CtaButton className="mt-5" />
+                            <h2 className="text-2xl font-bold text-gray-900">Registrations are closed</h2>
+                            <p className="mt-2 text-gray-700">
+                                Registrations closed on Saturday, 28 November 2026. Selected participants will be notified by email.
+                            </p>
                             <p className="mt-5 text-sm text-gray-700">
                                 Questions? Write to{' '}
                                 <a href={`mailto:${contactEmail}`} className="font-medium text-green-700 underline">{contactEmail}</a>.
@@ -283,8 +278,8 @@ export default function WorkshopPage() {
                     <aside className="hidden lg:block">
                         <div className="sticky top-24 -mt-44 rounded-xl border border-gray-200 bg-white p-6 shadow-lg">
                             <p className="text-2xl font-bold text-green-700">Free</p>
-                            <p className="text-sm text-gray-600">30 seats. Registrations are shortlisted.</p>
-                            <CtaButton className="mt-4 w-full" />
+                            <p className="text-sm text-gray-600">30 seats. Selected participants will be notified by email.</p>
+                            <ClosedBadge className="mt-4 w-full" />
                             <dl className="mt-6 space-y-4 text-sm">
                                 {facts.map((f) => (
                                     <div key={f.label}>

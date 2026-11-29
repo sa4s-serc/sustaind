@@ -11,7 +11,7 @@ const WorkshopBanner = () => (
             </span>
             <span className="text-sm sm:text-base">
                 <strong className="font-semibold">Engineering Sustainable Agentic AI Systems.</strong>{' '}
-                Free one-day hands-on workshop at IIIT Hyderabad on 4 December 2026. 30 seats. Register by 30 November.
+                Free one-day hands-on workshop at IIIT Hyderabad on 4 December 2026. Registrations closed on 28 November.
             </span>
             <span className="text-sm sm:text-base font-semibold whitespace-nowrap underline-offset-4 group-hover:underline">
                 Learn more &rarr;
