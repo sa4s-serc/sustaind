@@ -27,37 +27,6 @@ const hands = [
     'Exploring runtime adaptations',
 ];
 
-type Part = { time: string; title: string; who?: string };
-
-const tutorialParts: Part[] = [
-    { time: '10:30 to 11:10', title: 'Introduction to the tutorial' },
-    { time: '11:10 to 11:20', title: 'Tea break' },
-    { time: '11:20 to 11:25', title: 'Setup: open the Colab notebook and run the first cell', who: 'Aneetta Sara Shany' },
-    { time: '11:25 to 11:45', title: 'One LLM, one question: what does an answer cost?', who: 'Aneetta Sara Shany' },
-    { time: '11:45 to 12:00', title: 'From one LLM call to a helpdesk agent', who: 'Aneetta Sara Shany' },
-    { time: '12:00 to 12:10', title: 'Look at the code: what smells?', who: 'Chandru' },
-    { time: '12:10 to 12:25', title: 'When things go wrong while it runs', who: 'Akhila Matathammal and Shaunak Biswas' },
-    { time: '12:25 to 12:30', title: 'Close: all the numbers in one table, and a note on the hackathon' },
-];
-
-const schedule: { time: string; title: string; note: string; parts?: Part[] }[] = [
-    { time: '9:00 to 9:30 AM', title: 'Registration of participants', note: 'Attendance is marked.' },
-    { time: '9:30 to 10:30 AM', title: 'Introduction by Prof. Karthik', note: 'An introduction to SustAInd and a talk on Agentic AI. Attendance is marked.' },
-    {
-        time: '10:30 AM to 12:30 PM',
-        title: 'Hands-on tutorials by the SustAInd team',
-        note: 'Sustainability in Agentic AI at design time and run time, and self-adaptation. Bring your laptop. Attendance is marked.',
-        parts: tutorialParts,
-    },
-    { time: '12:30 to 1:30 PM', title: 'Lunch', note: '' },
-    {
-        time: '1:30 to 4:15 PM',
-        title: 'Hackathon and presentations by the SustAInd team',
-        note: '10 groups of 3 students, pre-assigned by the SustAInd team. Each group gets one problem statement. Tea and coffee break in between.',
-    },
-    { time: '4:15 to 4:30 PM', title: 'Conclusion', note: 'Attendance is marked.' },
-];
-
 const details = [
     { title: 'Who it is for', body: 'Engineering students. The workshop is aimed at undergraduate, postgraduate and PhD students interested in Agentic AI and sustainability.' },
     { title: 'Cost', body: 'Registration is free.' },
@@ -264,33 +233,6 @@ export default function WorkshopPage() {
                                     </tbody>
                                 </table>
                             </div>
-                        </section>
-
-                        <section id="schedule">
-                            <h2 className="text-2xl font-bold text-gray-900">Schedule</h2>
-                            <ol className="mt-6 border-l-2 border-green-200 space-y-6 ml-2">
-                                {schedule.map((s) => (
-                                    <li key={s.time} className="relative pl-6">
-                                        <span className="absolute -left-[9px] top-1.5 h-4 w-4 rounded-full border-2 border-green-600 bg-white" />
-                                        <p className="text-sm font-semibold text-orange-600">{s.time}</p>
-                                        <p className="font-semibold text-gray-900">{s.title}</p>
-                                        {s.note && <p className="text-sm text-gray-600 mt-0.5">{s.note}</p>}
-                                        {s.parts && (
-                                            <ul className="mt-3 space-y-2 rounded-lg bg-gray-50 p-4 text-sm">
-                                                {s.parts.map((p) => (
-                                                    <li key={p.time} className="sm:flex sm:gap-4">
-                                                        <span className="block sm:w-28 shrink-0 font-medium text-gray-500">{p.time}</span>
-                                                        <span className="text-gray-800">
-                                                            {p.title}
-                                                            {p.who && <span className="text-gray-500">, {p.who}</span>}
-                                                        </span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        )}
-                                    </li>
-                                ))}
-                            </ol>
                         </section>
 
                         <section>
