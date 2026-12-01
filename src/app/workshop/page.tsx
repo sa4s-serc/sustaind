@@ -61,10 +61,53 @@ const schedule: { time: string; title: string; note: string; parts?: Part[] }[] 
 const details = [
     { title: 'Who it is for', body: 'Engineering students. The workshop is aimed at undergraduate, postgraduate and PhD students interested in Agentic AI and sustainability.' },
     { title: 'Cost', body: 'Registration is free.' },
-    { title: 'Selection', body: 'Seats are limited to 30 so the workshop stays interactive. Registrations will be shortlisted, and selected participants will be notified separately by email.' },
+    { title: 'Selection', body: 'Seats were limited so the workshop stays interactive. Registrations were shortlisted, and the selected participants are listed on this page.' },
     { title: 'Certificate', body: 'All attendees receive a participation certificate. Attendance is mandatory at the introduction, the tutorials and the conclusion.' },
     { title: 'What to bring', body: 'Your own laptop.' },
     { title: 'Accommodation', body: 'Accommodation support is not available because of logistical constraints.' },
+];
+
+// Selected participants, sorted by name.
+const participants = [
+    { name: 'Aisha Shahid Khan', affiliation: 'Chaitanya Bharathi Institute of Technology' },
+    { name: 'Aishwarya Kattupalli', affiliation: 'BVRIT HYDERABAD College of Engineering for Women' },
+    { name: 'Amey Sachin Kamat', affiliation: 'NIT Goa' },
+    { name: 'Dr. Anjana M S', affiliation: 'Amrita Vishwa Vidyapeetham' },
+    { name: 'Aritra Baksi', affiliation: 'Jalpaiguri Government Engineering College' },
+    { name: 'Avanti Santosh Dharmapurikar', affiliation: 'BVRIT HYDERABAD College of Engineering for Women' },
+    { name: 'Balagani Shanmukh', affiliation: 'C R Rao AIMSCS' },
+    { name: 'Bhavya Palakonda', affiliation: 'ACE Engineering College' },
+    { name: 'Bijli Rakesh', affiliation: 'GITAM Hyderabad' },
+    { name: 'Ch Santhosh', affiliation: 'BITS' },
+    { name: 'CH Sriram Teja', affiliation: 'Keshav Memorial College of Engineering' },
+    { name: 'Cherukuri Sai Praharshitha', affiliation: 'BVRIT HYDERABAD College of Engineering for Women' },
+    { name: 'Deepti Ramesh Gatne', affiliation: 'IIT Bombay' },
+    { name: 'Dussa Sai Varshini', affiliation: 'Anurag University' },
+    { name: 'Harshini Duggempudi', affiliation: 'BVRIT HYDERABAD College of Engineering for Women' },
+    { name: 'Ibrahim Faheem', affiliation: 'Deccan College of Engineering and Technology' },
+    { name: 'Jabade Sai Praveen', affiliation: 'Srinidhi Institute of Information Technology' },
+    { name: 'Kalaga Sadhana', affiliation: 'BVRIT HYDERABAD College of Engineering for Women' },
+    { name: 'Kartik Soni', affiliation: 'IISc' },
+    { name: 'Keerthipati Sashank Varma', affiliation: 'GITAM Hyderabad' },
+    { name: 'Kollipara Krishna Sravanthi', affiliation: 'ACE Engineering College' },
+    { name: 'Manisha R', affiliation: 'University of Hyderabad' },
+    { name: 'Muna Saldana', affiliation: 'IIT Hyderabad' },
+    { name: 'Nenavath Pavan', affiliation: 'Vasavi College of Engineering' },
+    { name: 'Nikitha P', affiliation: 'BVRIT HYDERABAD College of Engineering for Women' },
+    { name: 'P Meghana', affiliation: 'KL University Hyderabad' },
+    { name: 'Pavan Thanay Muthyala', affiliation: 'IIIT Bangalore' },
+    { name: 'Pushpendra Singh', affiliation: 'University of Hyderabad' },
+    { name: 'Rajveer Vadnal', affiliation: 'Symbiosis Institute of Technology Hyderabad' },
+    { name: 'Roshan V P', affiliation: 'NIT Goa' },
+    { name: 'Sagi Vedesh', affiliation: 'C R Rao AIMSCS' },
+    { name: 'Shivansh Sharma', affiliation: 'MGIT' },
+    { name: 'Somavarapu Jahnavi', affiliation: 'VNR VJIET' },
+    { name: 'Sree Nidhi Chintapalli', affiliation: 'BVRIT HYDERABAD College of Engineering for Women' },
+    { name: 'T. Durga', affiliation: 'BVRIT HYDERABAD College of Engineering for Women' },
+    { name: 'Dr. Tejaswi Potluri', affiliation: 'VNR VJIET' },
+    { name: 'Tiruca Singh', affiliation: 'GITAM Hyderabad' },
+    { name: 'Trupti Agrawal', affiliation: 'BVRIT HYDERABAD College of Engineering for Women' },
+    { name: 'Vimal Chamyal', affiliation: 'IIT Roorkee' },
 ];
 
 const ClosedBadge = ({ className = '' }: { className?: string }) => (
@@ -142,7 +185,7 @@ export default function WorkshopPage() {
                     </p>
                     <div className="mt-8 flex flex-wrap items-center gap-4 lg:hidden">
                         <ClosedBadge />
-                        <span className="text-sm text-gray-700">Registrations closed on 28 November. Selected participants will be notified by email.</span>
+                        <span className="text-sm text-gray-700">Registrations closed on 28 November. See the <a href="#participants" className="font-medium text-green-700 underline">selected participants</a>.</span>
                     </div>
                 </div>
             </section>
@@ -194,6 +237,33 @@ export default function WorkshopPage() {
                                     </li>
                                 ))}
                             </ul>
+                        </section>
+
+                        <section id="participants">
+                            <h2 className="text-2xl font-bold text-gray-900">Selected participants</h2>
+                            <p className="mt-2 text-gray-700">
+                                These {participants.length} participants have been selected for the workshop.
+                            </p>
+                            <div className="mt-5 overflow-hidden rounded-lg border border-gray-200">
+                                <table className="w-full text-left text-sm">
+                                    <thead className="bg-gray-50 text-gray-900">
+                                        <tr>
+                                            <th scope="col" className="px-4 py-2 font-semibold w-10">#</th>
+                                            <th scope="col" className="px-4 py-2 font-semibold">Name</th>
+                                            <th scope="col" className="px-4 py-2 font-semibold">Affiliation</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-gray-100 text-gray-700">
+                                        {participants.map((p, i) => (
+                                            <tr key={p.name}>
+                                                <td className="px-4 py-2 text-gray-400 tabular-nums">{i + 1}</td>
+                                                <td className="px-4 py-2 font-medium text-gray-900">{p.name}</td>
+                                                <td className="px-4 py-2">{p.affiliation}</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
                         </section>
 
                         <section id="schedule">
@@ -253,7 +323,7 @@ export default function WorkshopPage() {
                         <section className="rounded-xl bg-green-50 p-6 sm:p-8 text-center">
                             <h2 className="text-2xl font-bold text-gray-900">Registrations are closed</h2>
                             <p className="mt-2 text-gray-700">
-                                Registrations closed on Saturday, 28 November 2026. Selected participants will be notified by email.
+                                Registrations closed on Saturday, 28 November 2026. The <a href="#participants" className="font-medium text-green-700 underline">selected participants</a> are listed above.
                             </p>
                             <p className="mt-5 text-sm text-gray-700">
                                 Questions? Write to{' '}
@@ -278,7 +348,7 @@ export default function WorkshopPage() {
                     <aside className="hidden lg:block">
                         <div className="sticky top-24 -mt-44 rounded-xl border border-gray-200 bg-white p-6 shadow-lg">
                             <p className="text-2xl font-bold text-green-700">Free</p>
-                            <p className="text-sm text-gray-600">30 seats. Selected participants will be notified by email.</p>
+                            <p className="text-sm text-gray-600"><a href="#participants" className="text-green-700 underline">{participants.length} participants selected</a></p>
                             <ClosedBadge className="mt-4 w-full" />
                             <dl className="mt-6 space-y-4 text-sm">
                                 {facts.map((f) => (
