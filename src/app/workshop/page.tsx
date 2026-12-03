@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Schedule from './Schedule';
 
 const basePath = process.env.NODE_ENV === 'production' ? '/sustaind' : '';
 const posterSrc = `${basePath}/data/images/workshop-poster.png`;
@@ -25,14 +26,6 @@ const hands = [
     'Optimizing agent designs',
     'Assessing technical debt',
     'Exploring runtime adaptations',
-];
-
-const schedule = [
-    { time: '8:30 to 9:30 AM', title: 'Registration', note: '' },
-    { time: '9:30 to 10:15 AM', title: 'Introduction', note: '' },
-    { time: '10:15 AM to 12:30 PM', title: 'Tutorials', note: 'Tea break at 11:00 AM. Lunch break at 12:30 PM.' },
-    { time: '1:30 to 4:45 PM', title: 'Green AI Labs and Hackathon', note: 'Tea break at 3:30 PM.' },
-    { time: '4:45 to 5:00 PM', title: 'Conclusion', note: '' },
 ];
 
 const details = [
@@ -245,16 +238,7 @@ export default function WorkshopPage() {
 
                         <section id="schedule">
                             <h2 className="text-2xl font-bold text-gray-900">Schedule</h2>
-                            <ol className="mt-6 border-l-2 border-green-200 space-y-6 ml-2">
-                                {schedule.map((s) => (
-                                    <li key={s.time} className="relative pl-6">
-                                        <span className="absolute -left-[9px] top-1.5 h-4 w-4 rounded-full border-2 border-green-600 bg-white" />
-                                        <p className="text-sm font-semibold text-orange-600">{s.time}</p>
-                                        <p className="font-semibold text-gray-900">{s.title}</p>
-                                        {s.note && <p className="text-sm text-gray-600 mt-0.5">{s.note}</p>}
-                                    </li>
-                                ))}
-                            </ol>
+                            <Schedule />
                         </section>
 
                         <section>
